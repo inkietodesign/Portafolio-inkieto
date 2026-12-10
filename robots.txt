@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://inkietodg.com/sitemap.xml
+Sitemap: https://portafolio-inkieto.vercel.app/sitemap.xml
