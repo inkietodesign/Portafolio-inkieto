@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada — Ignacio Vergara · Inkieto</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F6F1EA">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    /* Esta página se sirve desde cualquier dirección, por eso todas las rutas empiezan con "/" */
+    .e404 {
+      min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: calc(28 * var(--u));
+      padding: calc(var(--nav-h) + 24px) 24px calc(24 * var(--u));
+      text-align: center;
+    }
+    .e404__fig { position: relative; display: grid; place-items: center; width: 100%; }
+    .e404__num {
+      font-weight: 900; line-height: 1.05; color: var(--p950); opacity: .3;
+      font-size: min(calc(330 * var(--u)), 40vw);
+      letter-spacing: .01em;
+    }
+    .e404__firma {
+      position: absolute; left: 50%; top: 52%;
+      width: min(calc(500 * var(--u)), 62vw); height: auto;
+      transform: translate(-50%, -50%);
+    }
+    .e404__txt { display: grid; justify-items: center; gap: calc(18 * var(--u)); max-width: 34em; }
+    .e404__t { font-size: max(26px, calc(40 * var(--u))); font-weight: 700; line-height: 1.15; color: var(--p950); text-wrap: balance; }
+    .e404__p { font-size: max(16px, calc(21 * var(--u))); font-weight: 300; line-height: 1.5; text-wrap: balance; }
+    .e404 .btn { margin-top: calc(14 * var(--u)); }
+    .e404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin-top: calc(10 * var(--u)); font-size: max(14px, calc(16 * var(--u))); }
+    .e404__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--p900); transition: background .3s; white-space: nowrap; }
+    @media (hover: hover) { .e404__links a:hover { background: rgba(72, 18, 89, .09); } }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <nav class="nav__bar" aria-label="Principal">
+      <a class="nav__brand" href="/" aria-label="Ignacio Vergara, ir al inicio">
+        <img class="nav__firma" src="/assets/firma/firma-ignacio.svg" alt="" width="118" height="42">
+      </a>
+    </nav>
+  </header>
+
+  <main class="e404">
+    <div class="e404__fig">
+      <p class="e404__num" aria-hidden="true">404</p>
+      <img class="e404__firma" src="/assets/firma/firma-ignacio.svg" alt="" width="1091" height="389">
+    </div>
+    <div class="e404__txt">
+      <h1 class="e404__t">Esta página no existe</h1>
+      <p class="e404__p">Puede que el link esté mal escrito o que la página se haya movido. Desde el inicio llegas a todo mi trabajo.</p>
+      <a class="btn" href="/">Volver al inicio
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <nav class="e404__links" aria-label="Proyectos">
+      <a href="/apis.html">Apis</a>
+      <a href="/reload.html">Reload</a>
+      <a href="/rutero-outdoor.html">Rutero Outdoor</a>
+      <a href="/trazo-suelto.html">Trazo Suelto</a>
+    </nav>
+  </main>
+
+  <script>
+    /* Publicada en el sitio, las rutas con "/" funcionan solas. Abierta directo desde la carpeta (file://) no existen,
+       así que en ese caso se pasan a relativas para poder revisarla en el computador. */
+    if (location.protocol === 'file:') {
+      document.querySelectorAll('[href^="/"], [src^="/"]').forEach(function (el) {
+        var a = el.hasAttribute('href') ? 'href' : 'src', v = el.getAttribute(a);
+        el.setAttribute(a, v === '/' ? 'index.html' : v.slice(1));
+      });
+    }
+  </script>
+
+</body>
+</html>
