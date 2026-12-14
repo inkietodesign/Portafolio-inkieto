@@ -2063,16 +2063,6 @@ a { color: inherit; text-decoration: none; }
 .bm--si::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
 .bm--no::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
 
-/* Aprendizajes: cifras con etiqueta (3 + 2) */
-.cifras--ins { grid-template-columns: repeat(6, 1fr); }
-.cifras--ins .cifra { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; }
-.cifras--ins .cifra:nth-child(n + 4) { grid-column: span 3; }
-.cifras--ins .cifra__l { flex: 1; max-width: 30em; }
-.cifra__k {
-  margin-top: max(16px, calc(22 * var(--u))); padding: .42em 1em; border-radius: 999px;
-  background: var(--tg); color: var(--tf); font-size: max(12px, calc(14 * var(--u))); font-weight: 600; line-height: 1.2;
-}
-
 /* Personas */
 .personas { display: grid; grid-template-columns: 1fr 1fr; gap: calc(22 * var(--u)); align-items: stretch; }
 .per {
@@ -2186,9 +2176,6 @@ a { color: inherit; text-decoration: none; }
   .personas { grid-template-columns: 1fr; }
   .camino { grid-template-columns: 1fr; row-gap: calc(48 * var(--u)); }
   .camino .baraja { --bw: min(54vw, 250px); }
-  .cifras--ins { grid-template-columns: repeat(2, 1fr); }
-  .cifras--ins .cifra, .cifras--ins .cifra:nth-child(n + 4) { grid-column: auto; }
-  .cifras--ins .cifra:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .sec__cuerpo { gap: 36px; }
@@ -2200,8 +2187,6 @@ a { color: inherit; text-decoration: none; }
   .oscuro { grid-template-columns: 640px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
   .oscuro img { width: 640px; max-width: none; }
   .bench__n { gap: 8px; padding-inline: 4px; }
-  .cifras--ins { grid-template-columns: 1fr; }
-  .cifras--ins .cifra:last-child { grid-column: auto; }
   .per__2 { grid-template-columns: 1fr; gap: 18px; }
   .mapa__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
   .mapa__cols > li:last-child { grid-column: 1 / -1; max-width: 50%; justify-self: center; width: 100%; }
