@@ -2699,3 +2699,13 @@ a { color: inherit; text-decoration: none; }
   .tipo--dos .tipo__n { font-size: 24px; margin-bottom: 4px !important; }
   .tipo--dos .tipo__rol { font-size: 11px; line-height: 1.3; margin-bottom: 7px !important; }
 }
+
+/* Rutero · Hallazgo → Decisión: a la derecha de cada decisión, la pieza que la muestra */
+.pares--vis .par { grid-template-columns: calc(200 * var(--u)) 1fr calc(34 * var(--u)) 1fr calc(175 * var(--u)); }
+.par__vis { margin: 0; align-self: start; justify-self: center; }
+.par__vis img { display: block; width: auto; height: auto; max-width: 100%; max-height: max(190px, calc(236 * var(--u))); }
+@media (max-width: 900px) {
+  .pares--vis .par { grid-template-columns: 1fr; }
+  .par__vis { justify-self: start; margin-top: 6px; }
+  .par__vis img { max-height: 250px; max-width: 100%; }
+}
