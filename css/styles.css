@@ -2582,3 +2582,135 @@ a { color: inherit; text-decoration: none; }
   .sec__nota { margin-top: -14px; font-size: 12.5px; }
   .sec__enlace { margin-top: -14px; }
 }
+
+/* ==========================================================================
+   Trazo Suelto · Historias y portadas (cierre del caso)
+   Mismo lenguaje del kit: borde de tinta, sombra dura sin desenfoque y rotaciones suaves.
+   Nunca se corta una palabra al final de la línea: si no cabe, pasa entera a la siguiente.
+   ========================================================================== */
+.hist {
+  --tk: #1E1E22;
+  --bd: max(2px, calc(3 * var(--u)));
+  --sh: max(5px, calc(10 * var(--u)));
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(50 * var(--u)) calc(34 * var(--u));
+  margin: 0; padding: 0 var(--sh) 0 0; list-style: none;
+}
+.hist--port { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hist li { min-width: 0; }
+.hist__f { margin: 0; }
+.hist__img {
+  display: block; margin: 0 var(--sh) calc(var(--sh) + max(10px, calc(14 * var(--u)))) 0; line-height: 0; overflow: hidden;
+  background: var(--tk); border: var(--bd) solid var(--tk); border-radius: var(--r-1); box-shadow: var(--sh) var(--sh) 0 var(--tk);
+  transition: translate .35s var(--ease), box-shadow .35s var(--ease);
+}
+.hist__img img { display: block; width: 100%; height: auto; }
+/* Rotaciones suaves (recurso del kit, de −4° a 4°); van en la propiedad rotate para no chocar con el efecto de entrada ni con el hover */
+.hist li:nth-child(3n + 1) .hist__img { rotate: -1.4deg; }
+.hist li:nth-child(3n + 2) .hist__img { rotate: .9deg; }
+.hist li:nth-child(3n) .hist__img { rotate: -.6deg; }
+.hist--port li:nth-child(odd) .hist__img { rotate: -.9deg; }
+.hist--port li:nth-child(even) .hist__img { rotate: .7deg; }
+@media (hover: hover) {
+  .hist li:hover .hist__img { translate: -3px -3px; box-shadow: calc(var(--sh) + 3px) calc(var(--sh) + 3px) 0 var(--tk); }
+}
+.hist figcaption { display: grid; gap: 0; opacity: 1; }
+.hist__rol, .hist__nom { display: block; margin: 0; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+.hist__rol { font-family: "Caveat", system-ui, sans-serif; font-weight: 700; font-size: max(22px, calc(30 * var(--u))); line-height: 1; color: #D0107A; }
+.hist__nom { margin-top: .12em; font-family: "Inter", system-ui, sans-serif; font-weight: 800; font-size: max(17px, calc(22 * var(--u))); line-height: 1.15; letter-spacing: -.015em; color: var(--p950); }
+.hist__hint { display: none; }
+
+/* Cierre: la frase que acompaña a cada pieza */
+.hist__cierre {
+  justify-self: start; margin: calc(8 * var(--u)) 0 0; padding: .32em .9em .38em;
+  background: #C6F432; color: #1E1E22;
+  border: max(2px, calc(3 * var(--u))) solid #1E1E22; border-radius: var(--r-1); box-shadow: max(4px, calc(7 * var(--u))) max(4px, calc(7 * var(--u))) 0 #1E1E22;
+  font-family: "Inter", system-ui, sans-serif; font-weight: 800; font-size: max(19px, calc(32 * var(--u))); line-height: 1.1; letter-spacing: -.02em;
+  hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance;
+  rotate: -1.6deg;
+}
+
+@media (max-width: 760px) {
+  .hist { --sh: 6px; --bd: 2.5px; gap: 28px; }
+  .hist--port { grid-template-columns: minmax(0, 1fr); }
+  /* En el teléfono las historias se deslizan de lado y se leen grandes, una a una */
+  .hist:not(.hist--port) {
+    display: flex; gap: 22px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 24px; overscroll-behavior-x: contain;
+    margin-inline: -24px; padding: 8px 30px 16px 24px; scrollbar-width: none;
+  }
+  .hist:not(.hist--port)::-webkit-scrollbar { display: none; }
+  .hist:not(.hist--port) li { flex: 0 0 76%; scroll-snap-align: start; }
+  .hist__hint {
+    display: block; margin: 0; justify-self: end;
+    font-family: "Caveat", system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1; color: #D0107A;
+  }
+  .hist__rol { font-size: 24px; }
+  .hist__nom { font-size: 18px; }
+  .hist__cierre { font-size: min(22px, 4.2vw); }
+}
+
+/* ==========================================================================
+   Espécimen de jerarquía (Rutero y Apis): en vez del abecedario, cada nivel de título con su nombre.
+   Las palabras nunca se parten con guion: si una frase no cabe, pasa entera a la línea siguiente.
+   ========================================================================== */
+.tipo p.tipo__h { display: block; white-space: normal; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+.tipo__h + .tipo__h { margin-top: calc(14 * var(--u)); }
+.tipo__e {
+  display: block; margin-bottom: max(2px, calc(3 * var(--u)));
+  font-family: "Poppins", system-ui, sans-serif; font-weight: 500; font-size: max(10.5px, calc(12 * var(--u)));
+  letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; opacity: .55;
+}
+.tipo__m { display: block; }
+/* Rutero: una sola familia, de H1 a etiqueta */
+.tipo__h--1 .tipo__m { font-weight: 700; font-size: max(30px, calc(44 * var(--u))); line-height: 1.05; letter-spacing: -.02em; }
+.tipo__h--2 .tipo__m { font-weight: 700; font-size: max(24px, calc(32 * var(--u))); line-height: 1.1; letter-spacing: -.015em; }
+.tipo__h--3 .tipo__m { font-weight: 700; font-size: max(20px, calc(25 * var(--u))); line-height: 1.15; letter-spacing: -.01em; }
+.tipo__h--4 .tipo__m { font-weight: 500; font-size: max(17px, calc(20 * var(--u))); line-height: 1.2; }
+.tipo__h--p .tipo__m { font-weight: 500; font-size: max(14px, calc(16 * var(--u))); line-height: 1.45; }
+.tipo__h--t .tipo__m { font-weight: 500; font-size: max(12px, calc(13 * var(--u))); line-height: 1.3; letter-spacing: .03em; }
+/* Apis: Alexandria para los títulos, Poppins para cuerpo, etiqueta y botón */
+.tipo__h--a1 .tipo__m { font-weight: 800; font-size: max(26px, calc(36 * var(--u))); line-height: 1.08; letter-spacing: -.015em; }
+.tipo__h--a2 .tipo__m { font-weight: 700; font-size: max(21px, calc(27 * var(--u))); line-height: 1.12; letter-spacing: -.01em; }
+.tipo__h--a3 .tipo__m { font-weight: 500; font-size: max(17px, calc(21 * var(--u))); line-height: 1.2; }
+.tipo__h--pp .tipo__m { font-weight: 500; font-size: max(14px, calc(16 * var(--u))); line-height: 1.45; }
+.tipo__h--pe .tipo__m { font-weight: 500; font-size: max(12px, calc(13 * var(--u))); line-height: 1.3; letter-spacing: .02em; }
+.tipo__h--pb .tipo__m { font-weight: 700; font-size: max(14px, calc(15 * var(--u))); line-height: 1.3; }
+
+@media (max-width: 760px) {
+  .tipo__h + .tipo__h { margin-top: 16px; }
+  .tipo__e { font-size: 11px; margin-bottom: 3px; }
+  .tipo__h--1 .tipo__m { font-size: 40px; }
+  .tipo__h--2 .tipo__m { font-size: 30px; }
+  .tipo__h--3 .tipo__m { font-size: 24px; }
+  .tipo__h--4 .tipo__m { font-size: 19px; }
+  .tipo__h--p .tipo__m { font-size: 16px; }
+  .tipo__h--t .tipo__m { font-size: 13px; }
+  /* Apis: en el teléfono las dos familias van una bajo la otra, para que cada título se lea entero */
+  .tipo--dos { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .tipo__h--a1 .tipo__m { font-size: 34px; }
+  .tipo__h--a2 .tipo__m { font-size: 26px; }
+  .tipo__h--a3 .tipo__m { font-size: 20px; }
+  .tipo__h--pp .tipo__m { font-size: 16px; }
+  .tipo__h--pe .tipo__m { font-size: 13px; }
+  .tipo__h--pb .tipo__m { font-size: 15px; }
+}
+
+/* Tabletas en vertical: la columna del espécimen es angosta (165 a 190 px), así que bajan los mínimos y los espacios para que todo quepa entero en la altura del teléfono */
+@media (min-width: 761px) and (max-width: 900px) {
+  .tipo__h + .tipo__h { margin-top: 7px; }
+  .tipo__e { font-size: 10px; margin-bottom: 1px; }
+  .tipo__h--1 .tipo__m { font-size: max(26px, calc(44 * var(--u))); }
+  .tipo__h--2 .tipo__m { font-size: max(21px, calc(32 * var(--u))); }
+  .tipo__h--3 .tipo__m { font-size: max(17px, calc(25 * var(--u))); }
+  .tipo__h--4 .tipo__m { font-size: 15px; }
+  .tipo__h--p .tipo__m, .tipo__h--pp .tipo__m { font-size: 13px; }
+  .tipo__h--t .tipo__m, .tipo__h--pe .tipo__m { font-size: 12px; }
+  .tipo__h--pb .tipo__m { font-size: 13px; }
+  .tipo__h--a1 .tipo__m { font-size: max(22px, calc(36 * var(--u))); }
+  .tipo__h--a2 .tipo__m { font-size: max(18px, calc(27 * var(--u))); }
+  .tipo__h--a3 .tipo__m { font-size: 15px; }
+  .tipo--dos { gap: 12px; }
+  .tipo--dos .tipo__n { font-size: 24px; margin-bottom: 4px !important; }
+  .tipo--dos .tipo__rol { font-size: 11px; line-height: 1.3; margin-bottom: 7px !important; }
+}
