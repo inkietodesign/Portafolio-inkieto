@@ -2709,3 +2709,20 @@ a { color: inherit; text-decoration: none; }
   .par__vis { justify-self: start; margin-top: 6px; }
   .par__vis img { max-height: 250px; max-width: 100%; }
 }
+
+/* Rutero y Apis: el nombre de la familia es el título del espécimen. Va en un color de la paleta y con una barra corta debajo, para que no se lea como un H más */
+.tipo__n { color: var(--tn, inherit); }
+.tipo__n::after { content: ""; display: block; width: max(34px, calc(46 * var(--u))); height: max(3px, calc(4 * var(--u))); margin-top: max(9px, calc(13 * var(--u))); border-radius: 2px; background: currentColor; }
+.tipo:not(.tipo--dos) .tipo__n { margin-bottom: calc(14 * var(--u)) !important; }
+@media (max-width: 760px) { .tipo__n::after { width: 36px; height: 3px; margin-top: 10px; } }
+@media (min-width: 761px) and (max-width: 900px) { .tipo__n::after { width: 30px; height: 3px; margin-top: 6px; } }
+/* Apis, pantallas medianas: las dos familias van una sobre otra, así que la barra se afina para que todo quepa en la altura del teléfono */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .tipo--dos .tipo__n::after { height: 3px; margin-top: 5px; width: 28px; }
+  .tipo--dos .tipo__h + .tipo__h { margin-top: 6px; }
+}
+@media (min-width: 761px) and (max-width: 800px) { .tipo__h--pp .tipo__m { font-size: 12px; } }
+
+/* Trazo Suelto · logo con dos puntos al lado: el texto se centra frente al logo en vez de quedar pegado arriba */
+.split--c { align-items: center; }
+@media (max-width: 900px) { .split--c { align-items: start; } }
